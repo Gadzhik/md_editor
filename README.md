@@ -1,92 +1,94 @@
 # Markdown Editor V4 (AI Powered)
 
-Современный, быстрый и функциональный редактор Markdown, созданный на базе Electron. Позволяет работать с локальными файлами, проектами и использовать возможности искусственного интеллекта для написания и редактирования текстов.
+A modern, fast and feature-rich Markdown editor built on Electron. Work with local files and projects, and use AI to help you write and edit text.
 
-## Основные возможности
+## Features
 
--   **Полноценный Markdown**: поддержка GFM, таблиц, списков задач.
--   **Математика и Диаграммы**: рендеринг формул через **KaTeX** и диаграмм через **Mermaid**.
--   **Управление проектами**: древовидный проводник (Explorer) для работы с папками.
--   **Система вкладок**: работайте с несколькими файлами одновременно.
--   **Запоминание позиции чтения**: для каждого файла отдельно сохраняется и восстанавливается место прокрутки — между переключениями вкладок и перезапусками приложения. Работает даже при скрытой панели редактора (позиция берётся из окна предпросмотра).
--   **Автосохранение с ограничением бэкапов**: резервная копия (`*.backup-…`) создаётся только при реальном изменении файла, и для каждого файла хранится не более N последних копий (по умолчанию 3 — параметр `autoSaveBackupLimit`), чтобы не засорять диск.
--   **Интеграция с AI (V4)**:
-    -   **AI Chat**: боковая панель для обсуждения текста.
-    -   **Inline Assistant**: выделяйте текст и запрашивайте улучшения (Rewrite, Explain, Summarize) прямо в редакторе.
-    -   Поддержка локальных LLM через **Ollama** или **LM Studio** (OpenAI-совместимый API).
--   **Git Auto-versioning**: автоматические коммиты при сохранении (если папка является Git-репозиторием).
--   **Экспорт**: сохранение заметок в форматы **PDF** и **HTML**.
--   **Zen Mode**: режим фокусировки (F11) для работы без отвлекающих факторов.
--   **Кастомизация UI**: возможность скрывать боковую панель, редактор или окно предпросмотра для настройки идеального рабочего пространства.
--   **Гибкие настройки**: быстрая смена провайдера и автоматическое переключение адреса сервера (порт 11434 для Ollama, 1234 для LM Studio).
+-   **Full Markdown**: GFM, tables, task lists.
+-   **Math and diagrams**: formulas rendered with **KaTeX**, diagrams with **Mermaid**.
+-   **Project management**: tree-style Explorer for working with folders.
+-   **Tabs**: work with several files at once.
+-   **Reading position memory**: the scroll position is saved and restored per file, across tab switches and app restarts. It works even when the editor panel is hidden (the position is taken from the preview pane).
+-   **Autosave with limited backups**: a backup copy (`*.backup-…`) is made only when the file actually changed, and at most N recent copies are kept per file (3 by default, set with `autoSaveBackupLimit`) so the disk doesn't fill up.
+-   **AI integration (V4)**:
+    -   **AI Chat**: a side panel for discussing your text.
+    -   **Inline Assistant**: select text and ask for improvements (Rewrite, Explain, Summarize) right in the editor.
+    -   Local LLMs via **Ollama** or **LM Studio** (OpenAI-compatible API).
+-   **Git auto-versioning**: automatic commits on save (if the folder is a Git repository).
+-   **Export**: save notes as **PDF** and **HTML**.
+-   **Zen Mode**: distraction-free focus mode (F11).
+-   **UI customization**: hide the sidebar, editor or preview to set up your ideal workspace.
+-   **Flexible settings**: quick provider switching with the server address set automatically (port 11434 for Ollama, 1234 for LM Studio).
 
-## Установка и запуск
+The interface language is English.
 
-### Предварительные требования
-1.  Установленный [Node.js](https://nodejs.org/) (рекомендуется LTS версия).
-2.  (Опционально) Установленный [Ollama](https://ollama.com/) или [LM Studio](https://lmstudio.ai/) для работы локального AI.
+## Installation and running
 
-### Шаги установки
-1.  Склонируйте или скачайте репозиторий.
-2.  Откройте терминал в папке проекта.
-3.  Установите зависимости:
+### Prerequisites
+1.  [Node.js](https://nodejs.org/) (LTS recommended).
+2.  (Optional) [Ollama](https://ollama.com/) or [LM Studio](https://lmstudio.ai/) for local AI.
+
+### Steps
+1.  Clone or download the repository.
+2.  Open a terminal in the project folder.
+3.  Install dependencies:
     ```bash
     npm install
     ```
-4.  Запустите приложение:
+4.  Start the app:
     ```bash
     npm start
     ```
 
-> **Запуск под Linux:** если зависимости ставились под Windows, в `node_modules` лежит Windows-сборка Electron и `npm start` падает с `Syntax error: end of file unexpected`. Варианты:
+> **Running on Linux:** if dependencies were installed on Windows, `node_modules` contains the Windows build of Electron and `npm start` fails with `Syntax error: end of file unexpected`. Options:
 >
-> - переустановить Electron под Linux: `npm install electron@29.4.6` (это сломает сборку под Windows, если она нужна);
-> - либо запустить исходник распакованным Linux-Electron из кэша:
+> - reinstall Electron for Linux: `npm install electron@29.4.6` (this breaks the Windows setup, if you need it);
+> - or run the source with the unpacked Linux Electron from the cache:
 >
 >   ```bash
 >   unzip -q ~/.cache/electron/electron-v29.4.6-linux-x64.zip -d /tmp/electron-linux
 >   ELECTRON_ENABLE_LOGGING=1 /tmp/electron-linux/electron . --no-sandbox --enable-logging
 >   ```
 
-## Сборка и установка
+## Building and packaging
 
-### Распакованная сборка (для тестирования)
+### Unpacked build (for testing)
 
-Быстрая сборка без создания установщика. Результат — готовая к запуску папка с `.exe` файлом.
+A quick build without an installer. The result is a ready-to-run folder with an `.exe`.
 
 ```bash
 npm run pack
 ```
 
-Результат: `dist/win-unpacked/Markdown Editor V3.exe` — можно запускать напрямую, копировать на флешку или другой ПК.
+Output: `dist/win-unpacked/Markdown Editor V3.exe` — run it directly, or copy it to a USB stick or another PC.
 
-### Установщик Windows (NSIS)
+### Windows installer (NSIS)
 
-Полноценный инсталлятор для распространения. Создаёт `.exe`-установщик с автоматической установкой, ярлыками и деинсталлятором.
+A full installer for distribution, with automatic installation, shortcuts and an uninstaller.
 
 ```bash
 npm run dist
 ```
 
-Результат: `dist/Markdown Editor V3 Setup 3.0.0.exe`
+Output: `dist/Markdown Editor V3 Setup 3.0.0.exe`
 
-### Сборка для Linux (.AppImage, .deb)
+### Linux build (.AppImage, .deb)
 
 ```bash
-npm run dist:linux
+npx electron-builder --linux
 ```
 
-Результат в папке `dist/`:
+Output in `dist/`:
 
--   `linux-unpacked/md-editor` — распакованный бинарь, запуск: `./dist/linux-unpacked/md-editor --no-sandbox`
--   `Markdown Editor V3-3.0.0.AppImage` — портативный запуск (`chmod +x`, затем запустить)
--   `md-editor_3.0.0_amd64.deb` — установка: `sudo dpkg -i dist/md-editor_3.0.0_amd64.deb`
+-   `linux-unpacked/md-editor` — unpacked binary, run with: `./dist/linux-unpacked/md-editor --no-sandbox`
+-   `Markdown Editor V3-3.0.0.AppImage` — portable (`chmod +x`, then run)
+-   `md-editor_3.0.0_amd64.deb` — install with: `sudo dpkg -i dist/md-editor_3.0.0_amd64.deb`
 
-> electron-builder сам скачивает нужный Linux-Electron в кэш (`~/.cache/electron`), поэтому Windows-сборка в `node_modules` сборке под Linux не мешает.
+> electron-builder downloads the Linux Electron into its cache (`~/.cache/electron`) by itself, so the Windows build in `node_modules` doesn't interfere with building for Linux.
 
-### Сборка для других платформ
+### Other platforms
 
-По умолчанию `electron-builder` собирает под текущую ОС. Для кросс-платформенной сборки:
+By default `electron-builder` builds for the current OS. For other targets:
 
 ```bash
 # macOS (.dmg)
@@ -96,62 +98,62 @@ npx electron-builder --mac
 npx electron-builder --linux
 ```
 
-> **Примечание:** кросс-компиляция (например, сборка macOS-версии на Windows) имеет ограничения. Для надёжного результата рекомендуется собирать на целевой ОС.
+> **Note:** cross-compiling (for example, building the macOS version on Windows) has limitations. For reliable results, build on the target OS.
 
-### Параметры сборки
+### Build settings
 
-Конфигурация находится в `package.json` → секция `build`:
+The configuration is in `package.json` → `build`:
 
-| Параметр | Значение |
+| Setting | Value |
 |----------|----------|
 | `appId` | `com.mdeditor.local` |
 | `productName` | `Markdown Editor V3` |
 | `directories.output` | `dist` |
 | `win.target` | `nsis` |
 
-## Горячие клавиши
+## Keyboard shortcuts
 
--   `Ctrl + O`: Открыть файл.
--   `Ctrl + Shift + O`: Открыть папку проекта.
--   `Ctrl + S`: Сохранить текущий файл.
--   `Ctrl + F`: Поиск по тексту.
--   `Ctrl + B`: Сделать выделенный текст жирным.
--   `Ctrl + I`: Сделать выделенный текст курсивом.
--   `F11`: Переключить Zen Mode (режим фокусировки).
--   `Ctrl + E`: Показать/скрыть Редактор.
--   `Ctrl + Shift + B`: Показать/скрыть Боковую панель (Sidebar).
--   `Ctrl + Shift + P`: Показать/скрыть Окно предпросмотра (Preview).
--   `Esc`: Закрыть модальные окна (настройки AI).
+-   `Ctrl + O`: Open file.
+-   `Ctrl + Shift + O`: Open project folder.
+-   `Ctrl + S`: Save the current file.
+-   `Ctrl + F`: Search the text.
+-   `Ctrl + B`: Make the selection bold.
+-   `Ctrl + I`: Make the selection italic.
+-   `F11`: Toggle Zen Mode (focus mode).
+-   `Ctrl + E`: Show/hide the editor.
+-   `Ctrl + Shift + B`: Show/hide the sidebar.
+-   `Ctrl + Shift + P`: Show/hide the preview.
+-   `Esc`: Close dialogs (AI settings).
 
-## Настройка AI
+## AI setup
 
-Редактор поддерживает два основных способа подключения локального AI:
+The editor supports two ways to connect a local AI:
 
-### Вариант А: Ollama (по умолчанию)
-1.  Убедитесь, что **Ollama** запущена.
-2.  В приложении откройте настройки AI (⚙️).
-3.  Выберите провайдера **Ollama**. Адрес сервера автоматически установится на `http://localhost:11434`.
+### Option A: Ollama (default)
+1.  Make sure **Ollama** is running.
+2.  In the app, open AI settings (⚙️).
+3.  Choose the **Ollama** provider. The server address is set to `http://localhost:11434` automatically.
 
-### Вариант Б: LM Studio
-1.  Запустите **LM Studio** и включите Local Server.
-2.  В приложении откройте настройки AI (⚙️).
-3.  Выберите провайдера **LM Studio / Compatible**. Адрес сервера автоматически изменится на `http://localhost:1234`.
+### Option B: LM Studio
+1.  Start **LM Studio** and enable the Local Server.
+2.  In the app, open AI settings (⚙️).
+3.  Choose the **LM Studio / Compatible** provider. The server address changes to `http://localhost:1234` automatically.
 
-### Общие шаги
-1.  После выбора провайдера нажмите **Test Connection & Fetch Models**.
-2.  Выберите нужную модель из появившегося списка.
-3.  Нажмите **Save & Close**.
+### Common steps
+1.  After choosing a provider, click **Test Connection & Fetch Models**.
+2.  Pick a model from the list.
+3.  Click **Save & Close**.
 
-## Технологический стек
+## Tech stack
 
 -   **Core**: Electron, Node.js.
--   **Frontend**: Vanilla JS, CSS (Glassmorphism design).
+-   **Frontend**: Vanilla JS, CSS (glassmorphism design).
 -   **Libraries**:
-    -   `markdown-it` (Rendering)
-    -   `highlight.js` (Code highlighting)
-    -   `mermaid` (Diagrams)
+    -   `markdown-it` (rendering)
+    -   `highlight.js` (code highlighting)
+    -   `mermaid` (diagrams)
     -   `simple-git` (Git integration)
-    -   `katex` (Math)
+    -   `katex` (math)
 
 ---
-Разработано для эффективной работы с текстом и кодом.
+Built for efficient work with text and code.

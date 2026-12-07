@@ -1,0 +1,16 @@
+I'm starting you from Kubuntu in the same Markdown Editor V4 project folder (Electron,
+AI-powered). Continuing the work from Windows.
+
+1. Read CLAUDE.md and PROJECT_STATE.md in the root — stack, status, current front,
+   cross-OS rules.
+2. IMPORTANT (Electron native): Windows node_modules break `npm start` on Linux
+   (`Syntax error: end of file unexpected`). Cleanest fix: delete node_modules and
+   run `npm install` again. Alternatives (reinstalling electron@29.4.6 / running the
+   unpacked Linux Electron from the cache) are in CLAUDE.md/README.
+3. Node v22.x. AI features (optional): start Ollama (:11434) or LM Studio (:1234).
+4. Claude's personal memory doesn't carry over to this OS — state lives in
+   PROJECT_STATE.md; add dated entries to it.
+5. Builds/installers only when I explicitly ask. Quick check — `npm start`.
+
+Tell me briefly what stage the project is at and what the current front is, so I can
+confirm you've got it. Then wait for my task.

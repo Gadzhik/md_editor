@@ -1,0 +1,21 @@
+Session start for the Markdown Editor V4 project (Electron, AI-powered).
+
+WHAT TO READ (in order):
+1. CLAUDE.md in the root — stack, cross-OS toolchain/paths, working rules.
+2. PROJECT_STATE.md in the root — the LIVING LOG: what's done, what's in progress, the
+   current front, cross-OS nuances and warnings. This is the source of truth for status.
+3. README.md — features and the Linux run pitfall (Electron native).
+
+WHAT TO DO:
+1. Read both files above before changing anything.
+2. Give me a short report: what stage the project is at and what the current front is,
+   so I can confirm you've got the context.
+3. Wait for my specific task.
+4. AS YOU WORK, add dated entries to PROJECT_STATE.md (format:
+   ## YYYY-MM-DD (OS) — what was done). DON'T rewrite past entries — append at the bottom.
+   This way the other OS (Windows/Kubuntu) knows where you left off.
+5. Continuity between OSes goes through git — commit significant changes so they
+   aren't lost when switching OS.
+
+If you're starting from Kubuntu for the first time, see prompt_for_claude_kubuntu.txt
+for environment nuances (dependencies, rebuild).
